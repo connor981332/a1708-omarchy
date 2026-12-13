@@ -11,6 +11,22 @@ Its saved copy is [audio-system-resume.diff](patches/audio-system-resume.diff).
 It replays amplifier setup after system sleep, including s2idle, without
 repeating setup on ordinary runtime resumes.
 
+## Kernel 7.3.6 jack-table change
+
+Kernel 7.3.6 turned `hda_codec->jacktbl` from a `snd_array` into a linked list.
+Without a fix the DKMS build fails (`'codec->jacktbl' is a pointer`), the stock
+codec binds, and the internal speakers stay silent. Other stable series have the
+same backport, so detection reads the headers, not the version number.
+
+[audio-jacktbl-list.diff](patches/audio-jacktbl-list.diff) is
+[upstream PR 242](https://github.com/davidjo/snd_hda_macbookpro/pull/242) at
+`2a17d3424e0a31f59dd04bcb9b5a07df2e8ee204`, rebased onto the pinned source.
+Apply it after the resume patch. PR 242 covers only the 6.17+ build path.
+
+Upstream testers report a headphone-plug race on the pinned base (issue 219,
+fixed on upstream master) and a capture freeze (PR 243). Neither is addressed
+here; updating the base commit is separate work.
+
 Persistent source: `/usr/local/src/snd_hda_macbookpro-resume`.
 DKMS identity: `snd_hda_macbookpro/0.1.resume1`.
 See [installation](../docs/installation.md) for rebuild and reinstall steps.
@@ -35,7 +51,7 @@ not the current reinstall procedure. Full machine-specific rollback records rema
 ## Automated packaging
 
 [Unified setup](../docs/setup.md) stages the adjacent Arch recipe with the
-selected patch and builds `a1708-audio-dkms/0.1.resume1-1`. Fresh installations
+selected patch and builds `a1708-audio-dkms/0.1.resume1-2`. Fresh installations
 place package-owned source at `/usr/src/snd_hda_macbookpro-0.1.resume1`; existing
 matching manual sources are adopted without relocation. DKMS retains the
 `snd_hda_macbookpro/0.1.resume1` identity. The system-wide WirePlumber rule is
