@@ -30,7 +30,7 @@ FILES = {
 }
 MODULES = [('snd_hda_macbookpro', '0.1.resume1', 'snd_hda_codec_cs8409'),
            ('tb-ar-shim', '1.0.0', 'tb_ar_shim')]
-PACKAGES = {'a1708-audio-dkms': '0.1.resume1-1', 'tb-ar-shim-dkms': '1.0.0-1'}
+PACKAGES = {'a1708-audio-dkms': '0.1.resume1-2', 'tb-ar-shim-dkms': '1.0.0-1'}
 DEPENDENCIES = ['dkms', 'wget', 'patch', 'wireplumber']
 
 
@@ -89,7 +89,8 @@ def build(output):
         stage.mkdir(exist_ok=True)
         shutil.copy2(REPO / recipe / 'packaging/arch/PKGBUILD', stage / 'PKGBUILD')
         if recipe == 'audio':
-            shutil.copy2(REPO / 'audio/patches/audio-system-resume.diff', stage)
+            for patch in ('audio-system-resume.diff', 'audio-jacktbl-list.diff'):
+                shutil.copy2(REPO / 'audio/patches' / patch, stage)
         env = os.environ.copy()
         env['PKGDEST'] = str(output)
         env['SRCDEST'] = str(output / 'sources')

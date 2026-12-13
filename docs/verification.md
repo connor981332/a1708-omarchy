@@ -35,3 +35,18 @@ package builds, real DKMS installation and rollback in an isolated Arch root,
 and remaining Omarchy/Limine and hardware acceptance. These software checks did
 not reboot, suspend, or acoustically retest the working Mac. The historical
 hardware results above are unchanged.
+
+## Kernel 7.3.6 build fix, December 13, 2026
+
+Omarchy 4.6.1, kernels `7.3.6-17-omarchy` and `7.3.6-arch1-2`, driver
+`0.1.resume1` with the resume and jack-table patches:
+
+- DKMS build and install succeeded for both kernels. The module was reloaded
+  without a reboot on `7.3.6-17-omarchy`.
+- A 3 s, 1 kHz tone played on the internal speakers and recorded on the internal
+  microphone measured 39429 against a silent baseline of 329 (peak 100 ms
+  window, raw 16-bit amplitude). This is a combined speaker/mic check, not the
+  separate USB-device test in `audio/test-audio.sh`.
+- `a1708-setup build` succeeded and the 29 automated tests passed. The new
+  `0.1.resume1-2` package was not installed on this machine.
+- Not tested: booting the arch kernel, headphones, reboot, or sleep/wake.

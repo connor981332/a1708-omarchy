@@ -31,6 +31,13 @@ sudo limine-mkinitcpio
 
 Reboot afterward. Do not run the historical installer as routine recovery.
 
+To add the kernel 7.3.6 build fix to an existing source tree, run once, then
+rebuild as above:
+
+```sh
+sudo patch -d /usr/local/src/snd_hda_macbookpro-resume -p1 < audio/patches/audio-jacktbl-list.diff
+```
+
 ## Current audio: prepare source after a fresh OS installation
 
 Install `git dkms base-devel wget patch` and the headers for each installed
@@ -42,6 +49,7 @@ The following prepares a new source directory; do not overwrite an existing one:
 sudo git clone https://github.com/davidjo/snd_hda_macbookpro.git /usr/local/src/snd_hda_macbookpro-resume
 sudo git -C /usr/local/src/snd_hda_macbookpro-resume checkout 89b22ff90b86468b186706861dd18663562defa7
 sudo patch -d /usr/local/src/snd_hda_macbookpro-resume -p1 < audio/patches/audio-system-resume.diff
+sudo patch -d /usr/local/src/snd_hda_macbookpro-resume -p1 < audio/patches/audio-jacktbl-list.diff
 sudo sed -i 's/^PACKAGE_VERSION=.*/PACKAGE_VERSION="0.1.resume1"/' /usr/local/src/snd_hda_macbookpro-resume/dkms.conf
 sudo ln -s /usr/local/src/snd_hda_macbookpro-resume /usr/src/snd_hda_macbookpro-0.1.resume1
 sudo dkms add -m snd_hda_macbookpro -v 0.1.resume1

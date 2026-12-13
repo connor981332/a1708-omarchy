@@ -10,6 +10,9 @@ notices remain with the upstream source and are not replaced by this collection.
 
 - `audio/patches/audio-system-resume.diff`: system-sleep notifier approach,
   recorded as applied from [PR 228](https://github.com/davidjo/snd_hda_macbookpro/pull/228).
+- `audio/patches/audio-jacktbl-list.diff`: linked-list jack-table build fix from
+  [PR 242](https://github.com/davidjo/snd_hda_macbookpro/pull/242), commit
+  `2a17d3424e0a31f59dd04bcb9b5a07df2e8ee204`, rebased onto the base above.
 - `audio/historical/audio-resume.diff`: alternate GPIO-mask approach,
   associated in the investigation notes with [PR 220](https://github.com/davidjo/snd_hda_macbookpro/pull/220).
   Preserved for reference; not part of the selected installation.
